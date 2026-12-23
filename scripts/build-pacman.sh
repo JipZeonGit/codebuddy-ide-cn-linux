@@ -47,7 +47,7 @@ main() {
 pkgname=$PACKAGE_NAME
 pkgver=$PACMAN_VERSION
 pkgrel=1
-pkgdesc='Unofficial local Linux repackaging of CodeBuddy IDE CN'
+pkgdesc='Unofficial local Linux repackaging of WorkBuddy Code IDE CN (formerly CodeBuddy IDE CN)'
 arch=('$arch')
 license=('MIT')
 depends=('gtk3' 'nss' 'libxss' 'alsa-lib' 'libsecret' 'libxkbfile')

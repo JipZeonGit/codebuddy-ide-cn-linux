@@ -67,21 +67,11 @@ validate_nodejs_major() {
     [ "$NODEJS_MAJOR" -ge "$MIN_NODE_MAJOR" ] || error "NODEJS_MAJOR must be >= $MIN_NODE_MAJOR"
 }
 
-apt_nodejs_candidate_major() {
-    local candidate major=""
+apt_pkg_available() {
+    local candidate
 
-    candidate="$(apt-cache policy nodejs 2>/dev/null | awk '/Candidate:/ { print $2; exit }' || true)"
-    [ -n "$candidate" ] && [ "$candidate" != "(none)" ] || return 1
-
-    if [[ "$candidate" =~ ^[0-9]+:([0-9]+)\. ]]; then
-        major="${BASH_REMATCH[1]}"
-    elif [[ "$candidate" =~ ^([0-9]+)\. ]]; then
-        major="${BASH_REMATCH[1]}"
-    else
-        return 1
-    fi
-
-    echo "$major"
+    candidate="$(apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ { print $2; exit }' || true)"
+    [ -n "$candidate" ] && [ "$candidate" != "(none)" ]
 }
 
 install_nodesource_nodejs() {
@@ -115,20 +105,14 @@ install_nodesource_nodejs() {
 }
 
 ensure_apt_nodejs() {
-    local major
-
     if has_compatible_nodejs; then
         info "Node.js toolchain ready: node $(node -v), npm $(npm -v), npx $(npx -v)"
         return 0
     fi
 
-    major="$(apt_nodejs_candidate_major 2>/dev/null || true)"
-    if [ -n "$major" ] && [ "$major" -ge "$MIN_NODE_MAJOR" ]; then
-        info "Installing distro Node.js/npm candidate"
-        sudo apt-get install -y nodejs npm
-    else
-        install_nodesource_nodejs
-    fi
+    # Prefer NodeSource: its nodejs package bundles npm in a single package.
+    # Installing Ubuntu's npm package pulls hundreds of node-* dependency packages.
+    install_nodesource_nodejs
 
     has_compatible_nodejs || error "Node.js $MIN_NODE_MAJOR+ with npm/npx is still unavailable"
     info "Node.js toolchain ready: node $(node -v), npm $(npm -v), npx $(npx -v)"
@@ -143,13 +127,40 @@ ensure_generic_nodejs() {
     error "Node.js $MIN_NODE_MAJOR+ with npm and npx is required. Install a supported Node.js package for this distro and re-run this script."
 }
 
+ensure_apt_consistent() {
+    sudo apt-get check >/dev/null 2>&1 && return 0
+
+    warn "Detected broken dpkg/apt dependency state; attempting repair"
+    sudo apt-get --fix-broken install -y
+
+    sudo apt-get check >/dev/null 2>&1 \
+        || error "apt dependency state is still broken. Run 'sudo apt-get --fix-broken install' manually and re-run this script."
+}
+
 install_apt() {
+    local -a runtime_pkgs=(libnss3 libxss1 libsecret-1-0 libxkbfile1)
+
     info "Detected Debian/Ubuntu (apt)"
     sudo apt-get update -qq
+    ensure_apt_consistent
+
+    # Pick distro-specific runtime package names (t64 transitions on newer Ubuntu)
+    if apt_pkg_available libgtk-3-0; then
+        runtime_pkgs+=(libgtk-3-0)
+    elif apt_pkg_available libgtk-3-0t64; then
+        runtime_pkgs+=(libgtk-3-0t64)
+    fi
+    if apt_pkg_available libasound2t64; then
+        runtime_pkgs+=(libasound2t64)
+    elif apt_pkg_available libasound2; then
+        runtime_pkgs+=(libasound2)
+    fi
+
     sudo apt-get install -y \
         bash ca-certificates curl binutils python3 make g++ pkg-config \
         libx11-dev libxkbfile-dev libsecret-1-dev libkrb5-dev \
-        dpkg-dev fakeroot desktop-file-utils imagemagick
+        dpkg-dev fakeroot desktop-file-utils imagemagick \
+        "${runtime_pkgs[@]}"
     ensure_apt_nodejs
 }
 

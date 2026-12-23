@@ -26,6 +26,9 @@ remove_known_wrong_platform_modules() {
     rm -rf "$app_dir/node_modules/@tencent/qimei-node/src/win" 2>/dev/null || true
     rm -rf "$app_dir/node_modules/@tencent/qimei-node-unified/bindings" 2>/dev/null || true
 
+    # Clean up proprietary @tencent/turing-shield-sdk prebuilds in genie extension (Windows/macOS only)
+    rm -rf "$app_dir/extensions/genie/out/extension/native/turing-shield/prebuilds" 2>/dev/null || true
+
     # Clean up non-Linux prebuilts from koffi (which is used by qimei-node on Windows)
     if [ -d "$app_dir/node_modules/koffi/build/koffi" ]; then
         find "$app_dir/node_modules/koffi/build/koffi" -mindepth 1 -maxdepth 1 \
@@ -77,8 +80,12 @@ refresh_npm_package() {
 refresh_platform_packages() {
     local app_dir="$1"
 
-    refresh_npm_package "$app_dir" "@vscode/ripgrep"
-    refresh_npm_package "$app_dir" "@parcel/watcher"
+    if [ -f "$app_dir/node_modules/@vscode/ripgrep/package.json" ] && [ ! -x "$app_dir/node_modules/@vscode/ripgrep/bin/rg" ]; then
+        refresh_npm_package "$app_dir" "@vscode/ripgrep"
+    fi
+    if [ -z "$(find "$app_dir/node_modules/@parcel/watcher" -name "*.node" 2>/dev/null | head -1)" ]; then
+        refresh_npm_package "$app_dir" "@parcel/watcher"
+    fi
 }
 
 purge_macho_native_modules() {
@@ -216,6 +223,7 @@ rebuild_native_modules() {
     local -a critical_modules=(
         "node-pty"
         "native-keymap"
+        "@vscode/native-watchdog"
         "native-watchdog"
     )
 

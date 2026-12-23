@@ -1,12 +1,12 @@
 SHELL := /bin/bash
 
-# ── CodeBuddy DEB download config ──────────────────────────────────
+# ── WorkBuddy Code (formerly CodeBuddy) DEB download config ────────
 # Only update these three values when a new version is released.
-CB_VERSION  := 4.12.0
-CB_BUILD    := 37847260
-CB_HASH     := b4c35ed0
+CB_VERSION  := 5.1.0
+CB_BUILD    := 46905490
+CB_HASH     := 03118aa3
 # ───────────────────────────────────────────────────────────────────
-CB_BASE_URL     := https://download.codebuddy.cn/aiide/linux-x64/CodeBuddy-linux-x64-
+CB_BASE_URL     := https://download.codebuddy.cn/aiide/linux-x64/WorkBuddyCode-linux-x64-
 CB_SUFFIX       := -cn.deb
 DEB_URL         := $(CB_BASE_URL)$(CB_VERSION).$(CB_BUILD)-$(CB_HASH)$(CB_SUFFIX)
 
@@ -20,9 +20,9 @@ APPIMAGE_OUT    := dist/codebuddy-ide-cn-x86_64.AppImage
 help:
 	@echo "Targets:"
 	@echo "  make deps"
-	@echo "  make download              Download latest Intel x64 DMG to downloads/"
+	@echo "  make download              Download latest official Linux x64 DEB to downloads/"
 	@echo "  make build-app"
-	@echo "  make build-app DMG=/path/to/CodeBuddy.dmg"
+	@echo "  make build-app DEB=/path/to/WorkBuddyCode.deb"
 	@echo "  make appimage              Build AppImage (requires build-app first)"
 	@echo "  make run-app"
 	@echo "  make deb"

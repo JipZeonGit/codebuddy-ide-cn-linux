@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_ID="${CODEBUDDY_APP_ID:-codebuddy-ide-cn}"
-APP_DISPLAY_NAME="${CODEBUDDY_APP_DISPLAY_NAME:-CodeBuddy CN}"
+APP_DISPLAY_NAME="${CODEBUDDY_APP_DISPLAY_NAME:-WorkBuddy Code CN}"
 INSTALL_DIR="${CODEBUDDY_INSTALL_DIR:-$SCRIPT_DIR/codebuddycn-app}"
 WORK_DIR="$(mktemp -d)"
 PROVIDED_INPUT=""
@@ -17,9 +17,9 @@ ELECTRON_HEADERS_URL="${ELECTRON_HEADERS_URL:-${npm_config_disturl:-${NPM_CONFIG
 
 usage() {
     cat <<'HELP'
-Usage: ./install.sh [--fresh] [path/to/codebuddy.deb]
+Usage: ./install.sh [--fresh] [path/to/WorkBuddyCode.deb]
 
-Builds a local Linux CodeBuddy app by extracting the official CodeBuddy Linux DEB package.
+Builds a local Linux WorkBuddy Code (formerly CodeBuddy) app by extracting the official Linux DEB package.
 With no path, the installer expects exactly one official DEB in downloads/.
 
 Environment:
@@ -73,29 +73,40 @@ copy_app_payload() {
 
     [ -d "$app_payload" ] || error "Missing app payload in DEB: $app_payload"
 
-    info "Copying CodeBuddy app payload to $INSTALL_DIR"
+    info "Copying WorkBuddy Code app payload to $INSTALL_DIR"
     cp -a "$app_payload/." "$INSTALL_DIR/"
 }
 
 write_icon() {
     local deb_root="$1"
-    local icon_source="$deb_root/usr/share/pixmaps/buddycn.png"
+    local icon_source=""
     local icon_target="$INSTALL_DIR/.codebuddycn-linux/codebuddycn.png"
+    local candidate
+
+    for candidate in \
+        "$deb_root/usr/share/pixmaps/codebuddycn.png" \
+        "$deb_root/usr/share/pixmaps/buddycn.png" \
+        "$INSTALL_DIR/resources/app/resources/linux/code.png"; do
+        if [ -f "$candidate" ]; then
+            icon_source="$candidate"
+            break
+        fi
+    done
 
     mkdir -p "$INSTALL_DIR/.codebuddycn-linux"
-    if [ -f "$icon_source" ]; then
+    if [ -n "$icon_source" ]; then
         if command -v convert >/dev/null 2>&1; then
-            info "Resizing CodeBuddy icon to 256x256 using convert"
+            info "Resizing application icon to 256x256 using convert"
             convert "$icon_source" -resize 256x256 "$icon_target"
         elif command -v magick >/dev/null 2>&1; then
-            info "Resizing CodeBuddy icon to 256x256 using magick"
+            info "Resizing application icon to 256x256 using magick"
             magick "$icon_source" -resize 256x256 "$icon_target"
         else
-            warn "ImageMagick not found, using original 150x150 icon"
+            warn "ImageMagick not found, copying original icon without resizing"
             cp "$icon_source" "$icon_target"
         fi
     else
-        warn "CodeBuddy icon not found in DEB payload, using fallback icon path"
+        warn "Application icon not found in DEB payload, using fallback icon path"
     fi
 }
 

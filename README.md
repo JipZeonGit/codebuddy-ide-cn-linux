@@ -1,12 +1,12 @@
 <div align="center">
  
-# CodeBuddy IDE CN for Linux (Unofficial)
+# WorkBuddy Code IDE CN (CodeBuddy IDE CN) for Linux (Unofficial)
  
 </div>
  
 <div align="center">
  
-Codebuddy IDE CN（国内版）的非官方 Linux 自动化包装与安装构建脚本工具
+腾讯 WorkBuddy Code IDE CN（原 CodeBuddy IDE CN 国内版）的非官方 Linux 自动化包装与安装构建脚本工具
  
 </div>
 <p align="center">
@@ -15,8 +15,8 @@ Codebuddy IDE CN（国内版）的非官方 Linux 自动化包装与安装构建
   <img src="https://img.shields.io/badge/rpm-Fedora_%7C_RHEL-006699?style=flat&logo=fedora&logoColor=white" alt="Fedora RHEL Support">
   <img src="https://img.shields.io/badge/AppImage-All_Distros-007ACC?style=flat&logo=appimage&logoColor=white" alt="AppImage Support">
   <br>
-  <img src="https://img.shields.io/badge/版本适配-v4.12.0-0052D9?style=flat&logo=probot&logoColor=white" alt="Supported Version">
-  <img src="https://img.shields.io/badge/Electron-v37.7.0-47307B?style=flat&logo=electron&logoColor=white" alt="Electron Version">
+  <img src="https://img.shields.io/badge/版本适配-v5.1.0-0052D9?style=flat&logo=probot&logoColor=white" alt="Supported Version">
+  <img src="https://img.shields.io/badge/Electron-v39.8.8-47307B?style=flat&logo=electron&logoColor=white" alt="Electron Version">
   <img src="https://img.shields.io/badge/状态-Unofficial-d73a49?style=flat" alt="Status Unofficial">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat" alt="License MIT">
   <br>
@@ -36,19 +36,21 @@ Codebuddy IDE CN（国内版）的非官方 Linux 自动化包装与安装构建
  
 ## 项目简介
  
-> ⚠️ **重要提示**：腾讯 CodeBuddy 团队已正式推出官方 Linux x86_64 Debian 分支（`.deb`）安装包。如果您使用的是 Ubuntu、Debian、Linux Mint 或其他 Debian 系发行版，**请直接前往 [CodeBuddy 官网](https://www.codebuddy.cn/ide/) 下载官方 `.deb` 包直接安装，无需使用本项目进行转换。** 本项目主要用于为 Arch Linux、Fedora/RedHat 用户提供打包转换支持，或生成通用的 AppImage 独立包。
+> 📢 **品牌更名说明**：自 **5.1.0** 版本起，腾讯官方已将原 **CodeBuddy IDE CN** 正式更名为 **WorkBuddy Code IDE CN**（官方安装包名变更为 `WorkBuddyCode-linux-x64-*.deb`，桌面显示名为 `WorkBuddy Code CN`），其底层应用目录（`/usr/share/buddycn`）、二进制文件（`buddycn`）、URL 协议（`codebuddycn://`）与配置目录（`~/.codebuddycn`）均保持不变。为保障存量用户的平滑升级体验，本仓库名称及 AUR 软件包名继续沿用 **`codebuddy-ide-cn`**。
+>
+> ⚠️ **重要提示**：腾讯官方团队已正式推出 Linux x86_64 Debian 分支（`.deb`）安装包。如果您使用的是 Ubuntu、Debian、Linux Mint 或其他 Debian 系发行版，**请直接前往 [WorkBuddy Code / CodeBuddy 官网](https://www.codebuddy.cn/ide/) 下载官方 `.deb` 包直接安装，无需使用本项目进行转换。** 本项目主要用于为 Arch Linux、Fedora/RedHat 用户提供打包转换支持，或生成通用的 AppImage 独立包。
 > 
 > *(注：原基于 macOS DMG 提取的旧版移植工作流已安全归档至 [legacy-dmg](https://github.com/JipZeonGit/codebuddy-ide-cn-linux/tree/legacy-dmg) 分支。)*
  
-这是一款非官方社区工具，核心作用是将官方 CodeBuddy IDE CN **Linux x86_64 Debian 分支 .deb 安装包**，重新封装与加工，转换为适用于 Arch Linux (AUR)、RedHat/Fedora (RPM) 以及通用 AppImage 格式的本地 Linux 软件包。
+这是一款非官方社区工具，核心作用是将官方 WorkBuddy Code IDE CN（原 CodeBuddy IDE CN）**Linux x86_64 Debian 分支 .deb 安装包**，重新封装与加工，转换为适用于 Arch Linux (AUR)、RedHat/Fedora (RPM) 以及通用 AppImage 格式的本地 Linux 软件包。
  
 本仓库**仅作为重新打包和适配工具**，绝不充当软件分发渠道。所有官方安装包由用户机器自行从腾讯官方 CDN 下载，所有生成的应用目录、安装包产物均仅保留在本地，已加入 Git 忽略规则，不会被提交至仓库。
  
-遇到任何 Bug 请在此仓库提 Issue，严禁向腾讯官方客服反馈在 Linux 移植适配后使用的相关问题。请勿在腾讯 CodeBuddy 官方用户群、社交媒体讨论本项目，本项目应保持低调维护。
+遇到任何 Bug 请在此仓库提 Issue，严禁向腾讯官方客服反馈在 Linux 移植适配后使用的相关问题。请勿在腾讯官方用户群、社交媒体讨论本项目，本项目应保持低调维护。
  
 ## 版本适配说明
  
-当前转换流程基于官方 CodeBuddy IDE CN **4.12.0**（构建号 `37847260-b4c35ed0-cn`）验证通过。更高版本的 DEB 安装包可能因为上游代码结构变化导致流程失败。如遇到构建失败或运行异常，请在本仓库提 Issue 并附上所使用的安装包版本号。
+当前转换流程基于官方 WorkBuddy Code IDE CN **5.1.0**（构建号 `46905490-03118aa3-cn`）验证通过。更高版本的 DEB 安装包可能因为上游代码结构变化导致流程失败。如遇到构建失败或运行异常，请在本仓库提 Issue 并附上所使用的安装包版本号。
  
 各版本间的 Electron 升级、Node 模块变更与移植处理详情，请查阅 [版本变更记录](docs/changelog/)。
  
@@ -110,9 +112,9 @@ make install
 目前项目已完整实现 Linux 端的转换与打包核心流程，具体功能如下：
  
 - 自动提取 `downloads/` 目录下的官方 DEB 安装包 Payload；
-- 从解包的 `package.json` 中，自动识别上游 Electron 版本号（4.12.0 对应 Electron `37.7.0`）；
+- 从解包的 `package.json` 中，自动识别上游 Electron 版本号（5.1.0 对应 Electron `39.8.8`）；
 - 直接复用 DEB 内部自带的原生 Linux `buddycn` 运行时，最大程度保持与官方构建的一致性；
-- **原生模块按需本地补译**：官方 DEB 安装包缺失了部分关键原生模块（如 `node-pty`）的 Linux 预编译二进制文件。本工具会智能识别并仅对这些缺失的模块从 npm 获取完整源码，针对 Electron 37.7.0 本地重新编译并塞回安装目录，而对已正常打包的模块（如 `sqlite3`, `spdlog`）则直接复用；
+- **原生模块按需本地补译**：官方 DEB 安装包缺失了部分原生模块（如 `native-keymap`、`@vscode/policy-watcher`）的 Linux 预编译二进制文件。本工具会智能识别并仅对这些缺失的模块从 npm 获取完整源码，针对 Electron 39.8.8 本地重新编译并塞回安装目录，而对已正常打包的模块（如 `node-pty`、`@vscode/sqlite3`、`@vscode/spdlog`、`@vscode/native-watchdog`）则直接复用；
 - 自动生成 Linux 系统启动器与桌面入口文件，并使用 ImageMagick 自动生成标准 `256x256` 高清图标；
 - 根据当前 Linux 发行版，一键生成适配的 `.deb`、`.rpm` 或 `.pkg.tar.zst` 格式安装包；
 - 支持生成跨发行版通用的 AppImage 格式（`make appimage`），无需安装即可运行；
@@ -146,7 +148,7 @@ make build-app
 也可手动指定官方 DEB 文件路径：
  
 ```bash
-make build-app DEB=/path/to/CodeBuddy-linux-x64-VERSION.deb
+make build-app DEB=/path/to/WorkBuddyCode-linux-x64-VERSION.deb
 ```
  
 ### 运行生成的应用
@@ -198,11 +200,11 @@ make clean
 1. 以用户自行提供（或通过 `make download` / AUR 包自动从腾讯官方 CDN 下载）的官方 Linux x86_64 Debian 分支 .deb 安装包作为输入源；
 2. 提取 DEB 应用核心程序，不对外分发任何官方软件内容；
 3. 直接复用 DEB 内部自带的原生 Linux `buddycn` 运行时以保证稳定性；
-4. **原生模块本地补译**：官方 DEB 安装包缺失了部分关键原生模块（如 `node-pty`）的 Linux 预编译二进制文件。本工具会智能识别并仅对这些缺失的模块从 npm 获取完整源码，针对 Electron 37.7.0 本地重新编译并塞回安装目录，而对已正常打包的模块则直接复用；
+4. **原生模块本地补译**：官方 DEB 安装包缺失了部分原生模块（如 `native-keymap`）的 Linux 预编译二进制文件。本工具会智能识别并仅对这些缺失的模块从 npm 获取完整源码，针对 Electron 39.8.8 本地重新编译并塞回安装目录，而对已正常打包的模块则直接复用；
 5. 本地生成 Linux 系统启动配置与安装包元数据；
 6. 编译生成对应发行版的原生安装包，通过 `make install` 或 AUR helper 完成安装。
  
-CodeBuddy IDE CN 基于 VS Code/Electron 开发，官方 DEB 包含跨平台 JavaScript 核心代码，重新打包适配仅需要完成少部分缺失原生模块的本地编译，即可达到完美的系统兼容性。
+WorkBuddy Code IDE CN（原 CodeBuddy IDE CN）基于 VS Code/Electron 开发，官方 DEB 包含跨平台 JavaScript 核心代码，重新打包适配仅需要完成少部分缺失原生模块的本地编译，即可达到完美的系统兼容性。
  
 ## 常用自定义配置
  
@@ -264,19 +266,21 @@ ELECTRON_HEADERS_URL=https://artifacts.electronjs.org/headers/dist make build-ap
  
 ## 專案簡介
  
-> ⚠️ **重要提示**：騰訊 CodeBuddy 團隊已正式推出官方 Linux x86_64 Debian 分支（`.deb`）安裝包。如果您使用的是 Ubuntu、Debian、Linux Mint 或其他 Debian 系發行版，**請直接前往 [CodeBuddy 官網](https://www.codebuddy.cn/ide/) 下載官方 `.deb` 包直接安裝，無需使用本專案進行轉換。** 本專案主要用於為 Arch Linux、Fedora/RedHat 使用者提供打包轉換支援，或生成通用的 AppImage 獨立包。
+> 📢 **品牌更名說明**：自 **5.1.0** 版本起，騰訊官方已將原 **CodeBuddy IDE CN** 正式更名為 **WorkBuddy Code IDE CN**（官方安裝包名變更為 `WorkBuddyCode-linux-x64-*.deb`，桌面顯示名為 `WorkBuddy Code CN`），其底層應用程式目錄（`/usr/share/buddycn`）、二進位檔案（`buddycn`）、URL 協議（`codebuddycn://`）與設定目錄（`~/.codebuddycn`）均保持不變。為保障存量使用者的平滑升級體驗，本儲存庫名稱及 AUR 軟體套件名繼續沿用 **`codebuddy-ide-cn`**。
+>
+> ⚠️ **重要提示**：騰訊官方團隊已正式推出 Linux x86_64 Debian 分支（`.deb`）安裝包。如果您使用的是 Ubuntu、Debian、Linux Mint 或其他 Debian 系發行版，**請直接前往 [WorkBuddy Code / CodeBuddy 官網](https://www.codebuddy.cn/ide/) 下載官方 `.deb` 包直接安裝，無需使用本專案進行轉換。** 本專案主要用於為 Arch Linux、Fedora/RedHat 使用者提供打包轉換支援，或生成通用的 AppImage 獨立包。
 > 
 > *(註：原基於 macOS DMG 提取的舊版移植工作流已安全歸檔至 [legacy-dmg](https://github.com/JipZeonGit/codebuddy-ide-cn-linux/tree/legacy-dmg) 分支。)*
  
-這是一款非官方社群工具，核心作用是將官方 CodeBuddy IDE CN **Linux x86_64 Debian 分支 .deb 安裝包**，重新封裝與加工，轉換為適用於 Arch Linux (AUR)、RedHat/Fedora (RPM) 以及通用 AppImage 格式的本地 Linux 軟體包。
+這是一款非官方社群工具，核心作用是將官方 WorkBuddy Code IDE CN（原 CodeBuddy IDE CN）**Linux x86_64 Debian 分支 .deb 安裝包**，重新封裝與加工，轉換為適用於 Arch Linux (AUR)、RedHat/Fedora (RPM) 以及通用 AppImage 格式的本地 Linux 軟體包。
  
 本儲存庫**僅作為重新打包和適配工具**，絕不充當軟體分發管道。所有官方安裝包由使用者機器自行從騰訊官方 CDN 下載，所有生成的應用程式目錄、安裝包產物均僅保留在本地，已加入 Git 忽略規則，不會被提交至儲存庫。
  
-遇到任何 Bug 請在此儲存庫提 Issue，嚴禁向騰訊官方客服回報在 Linux 移植適配後使用的相關問題。請勿在騰訊 CodeBuddy 官方使用者群組、社群媒體討論本專案，本專案應保持低調維護。
+遇到任何 Bug 請在此儲存庫提 Issue，嚴禁向騰訊官方客服回報在 Linux 移植適配後使用的相關問題。請勿在騰訊官方使用者群組、社群媒體討論本專案，本專案應保持低調維護。
  
 ## 版本適配說明
  
-當前轉換流程基於官方 CodeBuddy IDE CN **4.12.0**（構建號 `37847260-b4c35ed0-cn`）驗證通過。更高版本的 DEB 安裝包可能因為上遊程式碼結構變化導致流程失敗。如遇到構建失敗或執行異常，請在本儲存庫提 Issue 並附上所使用的安裝包版本號。
+當前轉換流程基於官方 WorkBuddy Code IDE CN **5.1.0**（構建號 `46905490-03118aa3-cn`）驗證通過。更高版本的 DEB 安裝包可能因為上遊程式碼結構變化導致流程失敗。如遇到構建失敗或執行異常，請在本儲存庫提 Issue 並附上所使用的安裝包版本號。
  
 各版本間的 Electron 升級、Node 模組變更與移植處理詳情，請查閱 [版本變更記錄](docs/changelog/)。
  
@@ -338,9 +342,9 @@ make install
 目前專案已完整實現 Linux 端的轉換與打包核心流程，具體功能如下：
  
 - 自動提取 `downloads/` 目錄下的官方 DEB 安裝包 Payload；
-- 從解包的 `package.json` 中，自動識別上游 Electron 版本號（4.12.0 對應 Electron `37.7.0`）；
+- 從解包的 `package.json` 中，自動識別上游 Electron 版本號（5.1.0 對應 Electron `39.8.8`）；
 - 直接復用 DEB 內部自帶的原生 Linux `buddycn` 執行時，最大程度保持與官方構建的一致性；
-- **原生模組按需本地補譯**：官方 DEB 安裝包缺失了部分關鍵原生模組（如 `node-pty`）的 Linux 預編譯二進位檔案。本工具會智能識別並僅對這些缺失的模組從 npm 獲取完整原始碼，針對 Electron 37.7.0 本地重新編譯並塞回安裝目錄，而對已正常打包的模組（如 `sqlite3`, `spdlog`）則直接復用；
+- **原生模組按需本地補譯**：官方 DEB 安裝包缺失了部分原生模組（如 `native-keymap`、`@vscode/policy-watcher`）的 Linux 預編譯二進位檔案。本工具會智能識別並僅對這些缺失的模組從 npm 獲取完整原始碼，針對 Electron 39.8.8 本地重新編譯並塞回安裝目錄，而對已正常打包的模組（如 `node-pty`、`@vscode/sqlite3`、`@vscode/spdlog`、`@vscode/native-watchdog`）則直接復用；
 - 自動生成 Linux 系統啟動器與桌面入口檔案，並使用 ImageMagick 自動生成標準 `256x256` 高清圖標；
 - 根據當前 Linux 發行版，一鍵生成適配的 `.deb`、`.rpm` 或 `.pkg.tar.zst` 格式安裝包；
 - 支援生成跨發行版通用的 AppImage 格式（`make appimage`），無需安裝即可執行；
@@ -374,7 +378,7 @@ make build-app
 也可手動指定官方 DEB 檔案路徑：
  
 ```bash
-make build-app DEB=/path/to/CodeBuddy-linux-x64-VERSION.deb
+make build-app DEB=/path/to/WorkBuddyCode-linux-x64-VERSION.deb
 ```
  
 ### 執行生成的應用程式
@@ -426,11 +430,11 @@ make clean
 1. 以使用者自行提供（或透過 `make download` / AUR 套件自動從騰訊官方 CDN 下載）的官方 Linux x86_64 Debian 分支 .deb 安裝包作為輸入來源；
 2. 提取 DEB 應用程式核心程式，不對外分發任何官方軟體內容；
 3. 直接復用 DEB 內部自帶的原生 Linux `buddycn` 執行時以保證穩定性；
-4. **原生模組本地補譯**：官方 DEB 安裝包缺失了部分關鍵原生模組（如 `node-pty`）的 Linux 預編譯二進位檔案。本工具會智能識別並僅對這些缺失的模組從 npm 獲取完整原始碼，針對 Electron 37.7.0 本地重新編譯並塞回安裝目錄，而對已正常打包的模組則直接復用；
+4. **原生模組本地補譯**：官方 DEB 安裝包缺失了部分原生模組（如 `native-keymap`）的 Linux 預編譯二進位檔案。本工具會智能識別並僅對這些缺失的模組從 npm 獲取完整原始碼，針對 Electron 39.8.8 本地重新編譯並塞回安裝目錄，而對已正常打包的模組則直接復用；
 5. 本地生成 Linux 系統啟動設定與安裝包後設資料；
 6. 編譯生成對應發行版的原生安裝包，透過 `make install` 或 AUR helper 完成安裝。
  
-CodeBuddy IDE CN 基於 VS Code/Electron 開發，官方 DEB 包含跨平台 JavaScript 核心程式碼，重新打包適配僅需要完成少部分缺失原生模組的本地編譯，即可達到完美的系統相容性。
+WorkBuddy Code IDE CN（原 CodeBuddy IDE CN）基於 VS Code/Electron 開發，官方 DEB 包含跨平台 JavaScript 核心程式碼，重新打包適配僅需要完成少部分缺失原生模組的本地編譯，即可達到完美的系統相容性。
  
 ## 常用自訂設定
  
@@ -492,19 +496,21 @@ ELECTRON_HEADERS_URL=https://artifacts.electronjs.org/headers/dist make build-ap
  
 ## Project Introduction
  
-> ⚠️ **IMPORTANT NOTICE**: The Tencent CodeBuddy team has officially released the Linux x86_64 Debian branch (`.deb`) installer package. If you are using Ubuntu, Debian, Linux Mint, or other Debian-based distributions, **please download the official `.deb` package directly from the [CodeBuddy Official Website](https://www.codebuddy.cn/ide/) and install it. There is no need to use this project for repackaging.** This project is primarily intended for Arch Linux (AUR) and Fedora/RedHat (RPM) users who want native integration, or for those who need a standalone AppImage.
+> 📢 **REBRANDING NOTICE**: Starting with version **5.1.0**, Tencent has officially rebranded **CodeBuddy IDE CN** to **WorkBuddy Code IDE CN** (with the official DEB filename changing to `WorkBuddyCode-linux-x64-*.deb` and desktop display name to `WorkBuddy Code CN`), while retaining its underlying application path (`/usr/share/buddycn`), binary (`buddycn`), URL scheme (`codebuddycn://`), and data folder (`~/.codebuddycn`). To ensure seamless upgrades for existing users, this repository and the AUR package continue to use the **`codebuddy-ide-cn`** package name.
+>
+> ⚠️ **IMPORTANT NOTICE**: The Tencent team has officially released the Linux x86_64 Debian branch (`.deb`) installer package. If you are using Ubuntu, Debian, Linux Mint, or other Debian-based distributions, **please download the official `.deb` package directly from the [WorkBuddy Code / CodeBuddy Official Website](https://www.codebuddy.cn/ide/) and install it. There is no need to use this project for repackaging.** This project is primarily intended for Arch Linux (AUR) and Fedora/RedHat (RPM) users who want native integration, or for those who need a standalone AppImage.
 > 
 > *(Note: The legacy migration workflow based on macOS DMG extraction has been archived to the [legacy-dmg](https://github.com/JipZeonGit/codebuddy-ide-cn-linux/tree/legacy-dmg) branch.)*
  
-This is an unofficial community tool designed to repackage and adapt the official CodeBuddy IDE CN **Linux x86_64 Debian branch .deb installer** into various Linux formats, including Arch Linux (AUR), RedHat/Fedora (RPM) packages, and universal AppImages.
+This is an unofficial community tool designed to repackage and adapt the official WorkBuddy Code IDE CN (formerly CodeBuddy IDE CN) **Linux x86_64 Debian branch .deb installer** into various Linux formats, including Arch Linux (AUR), RedHat/Fedora (RPM) packages, and universal AppImages.
  
 This repository **serves solely as a repackaging and adaptation tool** and is never a software redistribution channel. The official installer is downloaded by the user's own machine directly from Tencent's official CDN. All generated application directories and package artifacts are stored locally only and are added to Git ignore rules.
  
-If you encounter bugs, please submit an Issue here. Do not contact Tencent official customer service to report Linux porting and packaging issues. Please do not promote this project in CodeBuddy official user groups or social media; this project is intended to be maintained quietly.
+If you encounter bugs, please submit an Issue here. Do not contact Tencent official customer service to report Linux porting and packaging issues. Please do not promote this project in official user groups or social media; this project is intended to be maintained quietly.
  
 ## Version Compatibility
  
-The current repackaging workflow has been verified against official CodeBuddy IDE CN **4.12.0** (build `37847260-b4c35ed0-cn`). Higher versions of the DEB installer may have upstream code structure changes that prevent the flow from completing. If you encounter build failures or runtime issues, please file an Issue with the package version number.
+The current repackaging workflow has been verified against official WorkBuddy Code IDE CN **5.1.0** (build `46905490-03118aa3-cn`). Higher versions of the DEB installer may have upstream code structure changes that prevent the flow from completing. If you encounter build failures or runtime issues, please file an Issue with the package version number.
  
 For details on Electron upgrades, Node module changes and porting notes between versions, see the [Changelog](docs/changelog/).
  
@@ -566,9 +572,9 @@ make install
 The project fully implements the core Linux-side repackaging and adaptation workflow:
  
 - Auto-extract the official DEB installer payload in `downloads/`;
-- Detect the upstream Electron version from the extracted `package.json` metadata (4.12.0 matches Electron `37.7.0`);
+- Detect the upstream Electron version from the extracted `package.json` metadata (5.1.0 matches Electron `39.8.8`);
 - Directly reuse the native Linux `buddycn` runtime bundled in the DEB to ensure maximum stability and official consistency;
-- **On-demand Native Module Compilation**: the official DEB installer lacks compiled Linux binaries for several critical native modules (e.g., `node-pty`). This tool automatically downloads the source code from npm for these missing modules and rebuilds them locally against Electron 37.7.0, while keeping and reusing pre-compiled modules (e.g., `sqlite3`, `spdlog`) already present in the DEB;
+- **On-demand Native Module Compilation**: the official DEB installer lacks compiled Linux binaries for a few native modules (e.g., `native-keymap`, `@vscode/policy-watcher`). This tool automatically downloads the source code from npm for these missing modules and rebuilds them locally against Electron 39.8.8, while keeping and reusing pre-compiled modules (e.g., `node-pty`, `@vscode/sqlite3`, `@vscode/spdlog`, `@vscode/native-watchdog`) already present in the DEB;
 - Auto-generate Linux desktop entry and launcher configurations, utilizing ImageMagick to produce a standard `256x256` high-resolution icon;
 - Generate distro-native `.deb`, `.rpm` or `.pkg.tar.zst` packages;
 - Support generating universal AppImage format (`make appimage`) that runs without installation;
@@ -602,7 +608,7 @@ make build-app
 You can also manually specify the path of the official DEB file:
  
 ```bash
-make build-app DEB=/path/to/CodeBuddy-linux-x64-VERSION.deb
+make build-app DEB=/path/to/WorkBuddyCode-linux-x64-VERSION.deb
 ```
  
 ### Run the Generated Application
@@ -654,11 +660,11 @@ This project references the local conversion and packaging logic of `codex-deskt
 1. Take the official Linux x86_64 Debian branch .deb installer (provided by the user, or fetched via `make download` / the AUR package from Tencent's official CDN) as the input source;
 2. Extract the core application payload without redistributing any official software content;
 3. Reuse the bundled Linux Electron runtime `buddycn` to ensure consistency;
-4. **On-demand Native Module Compilation**: several critical native modules (e.g., `node-pty`) in the official DEB installer do not contain compiled Linux binaries. This tool dynamically identifies and compiles only these missing modules from source against Electron 37.7.0, and directly keeps the other precompiled native files;
+4. **On-demand Native Module Compilation**: a few native modules (e.g., `native-keymap`) in the official DEB installer do not contain compiled Linux binaries. This tool dynamically identifies and compiles only these missing modules from source against Electron 39.8.8, and directly keeps the other precompiled native files;
 5. Generate Linux system startup configuration and package metadata locally;
 6. Compile a native package for the current distribution and install via `make install` or an AUR helper.
  
-CodeBuddy IDE CN is built on VS Code/Electron. The official DEB contains the cross-platform JavaScript core code, so repackaging and adaptation only require recompiling a few missing native modules to achieve perfect system compatibility.
+WorkBuddy Code IDE CN (formerly CodeBuddy IDE CN) is built on VS Code/Electron. The official DEB contains the cross-platform JavaScript core code, so repackaging and adaptation only require recompiling a few missing native modules to achieve perfect system compatibility.
  
 ## Useful Custom Configurations
  

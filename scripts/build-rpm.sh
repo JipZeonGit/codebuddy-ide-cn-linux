@@ -82,14 +82,14 @@ EOF
 Name: $PACKAGE_NAME
 Version: $RPM_VERSION
 Release: 1%{?dist}
-Summary: Unofficial local Linux conversion of CodeBuddy IDE CN
+Summary: Unofficial local Linux conversion of WorkBuddy Code IDE CN (formerly CodeBuddy IDE CN)
 License: MIT
 BuildArch: $arch
 Requires: gtk3, nss, libXScrnSaver, alsa-lib, libsecret, libxkbfile
 Conflicts: codebuddycn-ide, codebuddy-cn-ide
 
 %description
-This package is repackaged locally from the official CodeBuddy IDE CN Debian package.
+This package is repackaged locally from the official WorkBuddy Code IDE CN (formerly CodeBuddy IDE CN) Debian package.
 It does not redistribute upstream software through the source repository.
 
 %install

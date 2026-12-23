@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=CodeBuddy CN
-Comment=Run CodeBuddy CN on Linux
+Name=WorkBuddy Code CN
+Comment=Run WorkBuddy Code CN on Linux
 Exec=__EXEC__
 Icon=codebuddycn
 Type=Application
-Categories=Development;IDE;
+Categories=TextEditor;Development;IDE;
 StartupNotify=true
 StartupWMClass=CodeBuddy CN
 MimeType=x-scheme-handler/codebuddycn;

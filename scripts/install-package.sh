@@ -19,7 +19,11 @@ install_deb() {
     artifact="$(latest_artifact 'codebuddy-ide-cn_*.deb')"
     [ -n "$artifact" ] || return 1
     info "Installing $artifact"
-    sudo dpkg -i "$artifact"
+    if command -v apt-get >/dev/null 2>&1; then
+        sudo apt-get install -y "$artifact"
+    else
+        sudo dpkg -i "$artifact"
+    fi
 }
 
 install_rpm() {
@@ -75,12 +79,7 @@ main() {
         pacman) install_pacman && return 0 ;;
     esac
 
-    # Ultimate fallback: try all in order
-    if install_rpm; then return 0; fi
-    if install_deb; then return 0; fi
-    if install_pacman; then return 0; fi
-
-    error "No installable package artifact found in dist/. Run make package first."
+    error "Failed to install package artifact in dist/. Run make package first."
 }
 
 main "$@"

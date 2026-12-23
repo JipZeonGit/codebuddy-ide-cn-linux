@@ -1,6 +1,6 @@
 pkgbase = codebuddy-ide-cn
-	pkgdesc = 腾讯云代码助手CodeBuddy IDE，是一款辅助编码工具。
-	pkgver = 4.12.0.37847260
+	pkgdesc = 腾讯 WorkBuddy Code IDE（原腾讯云代码助手 CodeBuddy IDE），是一款 AI 辅助编码工具。
+	pkgver = 5.1.0.46905490
 	pkgrel = 1
 	url = https://github.com/JipZeonGit/codebuddy-ide-cn-linux
 	arch = x86_64
@@ -26,13 +26,14 @@ pkgbase = codebuddy-ide-cn
 	optdepends = nodejs: required only when invoking bundled CLI helpers in node_modules
 	conflicts = codebuddy-cn-ide
 	conflicts = codebuddycn-ide
+	noextract = codebuddy-cn_5.1.0.46905490_amd64.deb
 	options = !strip
 	options = !debug
-	source = codebuddy-cn_4.12.0.37847260_amd64.deb::https://download.codebuddy.cn/aiide/linux-x64/CodeBuddy-linux-x64-4.12.0.37847260-b4c35ed0-cn.deb
+	source = codebuddy-cn_5.1.0.46905490_amd64.deb::https://download.codebuddy.cn/aiide/linux-x64/WorkBuddyCode-linux-x64-5.1.0.46905490-03118aa3-cn.deb
 	source = codebuddy-ide-cn-linux-1e9ff906e5792c3008ea6b45a0555ec0e6a97462.tar.gz::https://github.com/JipZeonGit/codebuddy-ide-cn-linux/archive/1e9ff906e5792c3008ea6b45a0555ec0e6a97462.tar.gz
 	source = LICENSE.notice
-	sha256sums = 1d6d88eb13bb04f4953fc3702130f28cd8bb8b0a5688cd5023230ff2cfcdf7f0
+	sha256sums = 3db9eff0ae2a4beef8575844072e428acba7fadcba6faf71111677b01afd7bfb
 	sha256sums = SKIP
-	sha256sums = b3260549a765c478dc33680c7b9a1a30e5a038456e340d6d25f7748390724241
+	sha256sums = 9d3da86297c5fe0b4c8b32fc0e163e4fba97ab8433db252d1d99ee4afd33608b
 
 pkgname = codebuddy-ide-cn
